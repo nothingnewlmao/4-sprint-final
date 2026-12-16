@@ -41,13 +41,23 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 }
 
 func distance(steps int, height float64) float64 {
-	// TODO: реализовать функцию
-	panic("TODO")
+	stepLength := height * stepLengthCoefficient
+
+	distance := stepLength * float64(steps) / mInKm
+	
+	return distance
 }
 
 func meanSpeed(steps int, height float64, duration time.Duration) float64 {
-	// TODO: реализовать функцию
-	panic("TODO")
+	if (duration <= 0) {
+		return 0
+	}
+
+	dist := distance(steps, height)
+
+	midVelocity := dist / time.Duration(duration).Hours()
+
+	return midVelocity
 }
 
 func TrainingInfo(data string, weight, height float64) (string, error) {
