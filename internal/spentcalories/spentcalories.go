@@ -2,6 +2,9 @@ package spentcalories
 
 import (
 	"time"
+	"errors"
+	"strings"
+	"strconv"
 )
 
 // Основные константы, необходимые для расчетов.
@@ -14,8 +17,27 @@ const (
 )
 
 func parseTraining(data string) (int, string, time.Duration, error) {
-	// TODO: реализовать функцию
-	panic("TODO")
+	error := errors.New("неверно введены данные")
+
+	parts := strings.Split(data, ",")
+
+	if (len(parts) != 3) {
+		return 0, "", time.Duration(0), error
+	}
+
+	steps, err := strconv.Atoi(parts[0])
+
+	if (err != nil || steps <= 0) {
+		return 0, "", time.Duration(0), error
+	}
+
+	activityDuration, err := time.ParseDuration(parts[2])
+
+	if (err != nil || activityDuration <= 0) {
+		return 0, "", time.Duration(0), error
+	}
+
+	return steps, parts[1], activityDuration, nil 
 }
 
 func distance(steps int, height float64) float64 {
