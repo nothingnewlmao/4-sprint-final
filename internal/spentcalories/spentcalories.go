@@ -66,8 +66,16 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 }
 
 func RunningSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
-	panic("TODO")
+	error := errors.New("введены некорректные значения")
+
+	if (steps <= 0 || weight <= 0.0 || height <= 0.0 || duration <= 0) {
+		return 0.0, error
+	}
+
+	meanSpeedVal := meanSpeed(steps, height, duration)
+	calories := (duration.Minutes() * weight * meanSpeedVal) / minInH
+
+	return calories, nil
 }
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
