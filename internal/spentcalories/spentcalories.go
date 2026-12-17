@@ -79,6 +79,11 @@ func RunningSpentCalories(steps int, weight, height float64, duration time.Durat
 }
 
 func WalkingSpentCalories(steps int, weight, height float64, duration time.Duration) (float64, error) {
-	// TODO: реализовать функцию
-	panic("TODO")
+	calories, err := RunningSpentCalories(steps, weight, height, duration)
+
+	if (err != nil) {
+		return 0.0, err
+	}
+
+	return calories * walkingCaloriesCoefficient, nil
 }
