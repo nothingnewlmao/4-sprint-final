@@ -22,7 +22,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 	error := errors.New("ошибка в данных")
 
 	if len(parts) != 2 {
-		return 0, time.Duration(0), error
+		return 0, 0, fmt.Errorf("invalid steps format: %w", err)
 	}
 
 	steps, err := strconv.Atoi(parts[0])
