@@ -26,8 +26,11 @@ func parsePackage(data string) (int, time.Duration, error) {
 	}
 
 	steps, err := strconv.Atoi(parts[0])
-	if err != nil || steps <= 0 {
-		return 0, time.Duration(0), error
+	if err != nil {
+		return fmt.Errorf("invalid steps: %w", err)
+	}
+	if steps <= 0 {
+		return fmt.Errorf("steps must be greater than 0")
 	}
 
 	spentTime, err := time.ParseDuration(parts[1])
